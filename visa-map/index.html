@@ -1,1 +1,161 @@
-
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Where can I go? Bangladeshi passport + Spanish residence permit</title>
+<meta name="claude:search" content="An interactive Cesium 3D globe that colours every country by how a Bangladeshi passport holder with a temporary Spanish residence permit can enter it: no visa, e-visa, routine embassy visa, very hard or costly visa, or not allowed. Click a country or search to see the rule, a source-confidence label and notes. Also called a visa-requirements map or passport travel map.">
+<style>
+:root{--bg:#f6f7f8;--ink:#1c2127;--mute:#5d6874;--line:#dde1e5;--card:#fff;--c1:#1f9d6b;--c2:#2f7fd0;--c3:#e6a817;--c4:#c8402a;--c5:#2a2d34;--c0:#cfd4d9}
+@media (prefers-color-scheme:dark){:root{--bg:#16191d;--ink:#e8ebee;--mute:#9aa5b0;--line:#2b3138;--card:#1e2227;--c5:#0a0b0d;--c0:#5a626b}}
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);display:grid;grid-template-columns:360px 1fr;overflow:hidden}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media (max-width:760px){body{grid-template-columns:1fr;grid-template-rows:52vh 1fr}}
+</style>
+<style>
+aside{padding:18px 18px 24px;overflow-y:auto;border-right:1px solid var(--line);background:var(--bg)}
+@media (max-width:760px){aside{order:2;border-right:0;border-top:1px solid var(--line)}}
+h1{font-size:19px;line-height:1.25;margin:0 0 4px}
+.sub{color:var(--mute);margin:0 0 14px;font-size:13.5px}
+.chips{display:grid;gap:6px;margin:0 0 14px}
+.chip{display:flex;align-items:center;gap:10px;padding:8px 10px;border:1px solid var(--line);background:var(--card);border-radius:9px;cursor:pointer;font:inherit;color:inherit;text-align:left;width:100%}
+.chip[aria-pressed=false]{opacity:.45}
+.chip i{width:14px;height:14px;border-radius:4px;flex:none}
+.chip b{font-weight:600;display:block;font-size:14px}.chip small{color:var(--mute);font-size:12px;display:block}
+.chip span.n{margin-left:auto;font-variant-numeric:tabular-nums;color:var(--mute);font-size:13px}
+input[type=search]{width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--ink);font:inherit;margin:0 0 6px}
+#hits{margin:0 0 12px;padding:0;list-style:none;max-height:150px;overflow:auto}
+#hits li button{width:100%;text-align:left;border:0;background:none;color:inherit;font:inherit;padding:5px 8px;border-radius:6px;cursor:pointer}
+#hits li button:hover,#hits li button:focus-visible{background:var(--card);outline:1px solid var(--line)}
+#card{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:14px;margin:0 0 14px;min-height:96px}
+#card h2{font-size:17px;margin:0 0 6px}.pill{display:inline-block;font-size:12.5px;font-weight:600;color:#fff;padding:2px 9px;border-radius:99px;margin:0 0 8px}
+#card p{margin:0 0 8px}.conf{font-size:12.5px;color:var(--mute)}
+.hint{color:var(--mute);font-size:13.5px;margin:0}
+details{font-size:13.5px;color:var(--mute);border-top:1px solid var(--line);padding-top:10px}
+summary{cursor:pointer;font-weight:600;color:var(--ink)}details ul{padding-left:18px;margin:8px 0}details li{margin:0 0 6px}
+main{position:relative;min-height:0}
+@media (max-width:760px){main{order:1}}
+#cesium,#flat{position:absolute;inset:0}
+#flat{display:none;width:100%;height:100%;cursor:pointer}
+.tools{position:absolute;top:10px;right:10px;display:flex;gap:6px;z-index:5}
+.tools button{padding:6px 10px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;font:inherit;font-size:13px;cursor:pointer}
+#tip{position:absolute;pointer-events:none;background:#111;color:#fff;font-size:12.5px;padding:3px 8px;border-radius:6px;z-index:6;display:none;white-space:nowrap}
+#status{position:absolute;left:10px;bottom:10px;z-index:5;font-size:12px;color:var(--mute);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:3px 8px;display:none}
+.cesium-viewer-bottom{opacity:.8}
+</style>
+</head>
+<body>
+<aside>
+  <h1>Where can I travel from Spain?</h1>
+  <p class="sub">Bangladeshi passport + temporary Spanish residence permit (MSCA fellowship). Checked 15 Dec 2026.</p>
+  <div class="chips" id="chips" role="group" aria-label="Filter by entry rule"></div>
+  <input type="search" id="q" placeholder="Search a country" aria-label="Search a country" autocomplete="off">
+  <ul id="hits"></ul>
+  <section id="card" aria-live="polite"><p class="hint">Click a country on the map, or search, to see the rule, the reason and how sure the sources are.</p></section>
+  <details>
+    <summary>How this was classified</summary>
+    <ul>
+      <li><b>Base rules</b> come from Passport Index and Wikipedia, cross-checked against travel-data sites. Where they disagreed the country is marked "sources disagree".</li>
+      <li><b>Your Spanish permit</b> was checked on official government pages for Albania, Montenegro, Serbia, Bosnia, North Macedonia, Kosovo, Moldova, Cyprus and Turkey. Mexico only exempts permanent residents, so it stays an embassy visa.</li>
+      <li><b>Green</b> includes free visa-on-arrival countries, because nothing has to be arranged in advance.</li>
+      <li><b>Amber vs red</b> is my judgement beyond your examples: red is the US, UK and Ireland (as you said), plus places that are very costly (over EUR 80) or practically closed to Bangladeshis: Canada, Australia, New Zealand, Saudi Arabia, the UAE, Kuwait and a few others.</li>
+      <li><b>Amber</b> countries were not checked one by one for a mission or visa centre in Madrid or for the exact fee. Confirm that before you plan around them.</li>
+      <li>Territories are shown in grey and were not assessed. Rules change often. This is a planning aid, not legal advice, so check the official source before booking.</li>
+    </ul>
+  </details>
+</aside>
+<main>
+  <div class="tools"><button id="btnReset">Reset view</button></div>
+  <div id="cesium"></div><canvas id="flat" aria-label="World map coloured by entry rule"></canvas>
+  <div id="tip"></div><div id="status"></div>
+</main>
+<script>
+const CATS={1:{c:'#1f9d6b',t:'No visa',s:'Visa-free or visa on arrival, incl. Spanish-permit exemptions'},
+2:{c:'#2f7fd0',t:'E-visa',s:'Online visa or travel authorisation'},
+3:{c:'#e6a817',t:'Embassy visa, routine',s:'Physical visa, workable from Madrid'},
+4:{c:'#c8402a',t:'Embassy visa, very hard or costly',s:'US, UK, Ireland and similar'},
+5:{c:'#2a2d34',t:'Entry not allowed',s:'Refused or unusable for your passport'},
+0:{c:'#cfd4d9',t:'Not assessed',s:'Overseas territories and disputed areas'},
+6:{c:'#7b5ea7',t:'Your countries',s:'Spain (residence) and Bangladesh (passport)'}};
+const CONF={h:'Checked against an official source.',m:'Wikipedia, Passport Index and other sources agree.',l:'Sources disagree or are unclear. Verify before booking.'};
+let DATA,GEO,on={1:1,2:1,3:1,4:1,5:1,6:1,0:1},sel=null,viewer=null,mode='none';
+const $=id=>document.getElementById(id);
+function dark(){return matchMedia('(prefers-color-scheme:dark)').matches}
+function col(c){return c==5&&dark()?'#0a0b0d':CATS[c].c}
+function buildChips(){const n={};for(const k in DATA){const c=DATA[k].c;n[c]=(n[c]||0)+1}
+ $('chips').innerHTML=[1,2,3,4,5,6,0].map(c=>`<button class="chip" data-c="${c}" aria-pressed="true"><i style="background:${CATS[c].c}"></i><span><b>${CATS[c].t}</b><small>${CATS[c].s}</small></span><span class="n">${n[c]||0}</span></button>`).join('');
+ $('chips').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;const c=+b.dataset.c;on[c]=on[c]?0:1;b.setAttribute('aria-pressed',!!on[c]);applyFilter()}}
+function card(a){const d=DATA[a];if(!d)return;sel=a;
+ $('card').innerHTML=`<h2>${d.n}</h2><span class="pill" style="background:${col(d.c)}">${CATS[d.c].t}</span><p>${d.t}</p><p class="conf">${CONF[d.q]}</p>`;paint()}
+function search(){const v=$('q').value.trim().toLowerCase();const ul=$('hits');ul.innerHTML='';if(!v)return;
+ Object.entries(DATA).filter(([k,d])=>d.n.toLowerCase().includes(v)).sort((a,b)=>a[1].n.localeCompare(b[1].n)).slice(0,8).forEach(([k,d])=>{
+  const li=document.createElement('li');li.innerHTML=`<button>${d.n}</button>`;li.firstChild.onclick=()=>{pick(k,true);ul.innerHTML='';$('q').value=''};ul.appendChild(li)})}
+function pick(a,fly){card(a);if(fly)focus(a)}
+function bbox(a){const f=GEO.features.find(f=>f.properties.a===a);if(!f)return null;let w=1e9,s=1e9,e=-1e9,n=-1e9;
+ (function r(x){if(typeof x[0]==='number'){w=Math.min(w,x[0]);e=Math.max(e,x[0]);s=Math.min(s,x[1]);n=Math.max(n,x[1])}else x.forEach(r)})(f.geometry.coordinates);return[w,s,e,n]}
+function focus(a){const b=bbox(a);if(!b)return;let [w,s,e,n]=b;let lon=(w+e)/2,lat=(s+n)/2,span=Math.max(e-w,n-s);
+ if(e-w>200){const d=DATA[a];if(d&&d.pt){lon=d.pt[0];lat=d.pt[1]}else{lon=0;lat=20}span=60}
+ if(mode==='cesium'){viewer.camera.flyTo({destination:Cesium.Cartesian3.fromDegrees(lon,lat,Math.min(20e6,Math.max(1.2e6,span*111e3*2.4))),duration:1.2})}
+ else{flat.view={lon,lat,span};drawFlat()}}
+$('q').addEventListener('input',search);
+$('btnReset').onclick=()=>{if(mode==='cesium'){viewer.camera.flyTo({destination:Cesium.Cartesian3.fromDegrees(10,25,13e6),duration:1})}else{flat.view=null;drawFlat()}};
+</script>
+<script>
+// ---------- Cesium globe ----------
+const BASE='https://cdn.jsdelivr.net/npm/cesium@1.124.0/Build/Cesium/';
+window.CESIUM_BASE_URL=BASE;
+const ents={};
+function paint(){if(mode==='cesium'){for(const a in ents)ents[a].forEach(e=>{const d=DATA[a];const s=a===sel;
+  if(e.polygon){e.polygon.material=Cesium.Color.fromCssColorString(col(d.c));e.polygon.outlineColor=s?Cesium.Color.fromCssColorString('#111'):Cesium.Color.WHITE.withAlpha(.9)}
+  else if(e.point){e.point.color=Cesium.Color.fromCssColorString(col(d.c));e.point.outlineColor=s?Cesium.Color.fromCssColorString('#111'):Cesium.Color.WHITE;e.point.outlineWidth=s?3:1.5}});viewer.scene.requestRender()}
+ else if(mode==='flat')drawFlat()}
+function applyFilter(){if(mode==='cesium'){for(const a in ents)ents[a].forEach(e=>e.show=!!on[DATA[a].c]);viewer.scene.requestRender()}else drawFlat()}
+async function initCesium(){
+ await new Promise((ok,no)=>{const l=document.createElement('link');l.rel='stylesheet';l.href=BASE+'Widgets/widgets.css';document.head.appendChild(l);
+  const s=document.createElement('script');s.src=BASE+'Cesium.js';s.onload=ok;s.onerror=()=>no(new Error('Cesium failed to load'));document.head.appendChild(s)});
+ viewer=new Cesium.Viewer('cesium',{baseLayer:false,baseLayerPicker:false,geocoder:false,homeButton:false,sceneModePicker:false,navigationHelpButton:false,animation:false,timeline:false,fullscreenButton:false,infoBox:false,selectionIndicator:false,requestRenderMode:true,maximumRenderTimeChange:Infinity});
+ const sc=viewer.scene;sc.globe.baseColor=Cesium.Color.fromCssColorString(dark()?'#1c2a36':'#a9c6dc');sc.backgroundColor=Cesium.Color.fromCssColorString(dark()?'#16191d':'#f6f7f8');
+ sc.skyBox&&(sc.skyBox.show=false);sc.skyAtmosphere&&(sc.skyAtmosphere.show=false);sc.sun&&(sc.sun.show=false);sc.moon&&(sc.moon.show=false);sc.globe.showGroundAtmosphere=false;sc.globe.enableLighting=false;sc.fog.enabled=false;sc.highDynamicRange=false;
+ const ds=await Cesium.GeoJsonDataSource.load(GEO,{stroke:Cesium.Color.WHITE,fill:Cesium.Color.GRAY,strokeWidth:1});
+ ds.entities.values.forEach(e=>{const a=e.properties.a.getValue();e.a3=a;(ents[a]=ents[a]||[]).push(e);e.polygon.outline=true;e.polygon.height=0});
+ for(const a in DATA){const d=DATA[a];if(d.pt){const e=viewer.entities.add({position:Cesium.Cartesian3.fromDegrees(d.pt[0],d.pt[1]),point:{pixelSize:9,color:Cesium.Color.WHITE,outlineColor:Cesium.Color.WHITE,outlineWidth:1.5,disableDepthTestDistance:Number.POSITIVE_INFINITY}});e.a3=a;(ents[a]=ents[a]||[]).push(e)}}
+ viewer.dataSources.add(ds);mode='cesium';paint();
+ viewer.camera.setView({destination:Cesium.Cartesian3.fromDegrees(10,25,13e6)});
+ const h=new Cesium.ScreenSpaceEventHandler(sc.canvas);
+ const at=p=>{const o=sc.pick(p);return o&&o.id&&o.id.a3};
+ h.setInputAction(m=>{const a=at(m.endPosition);const t=$('tip');if(a){t.style.display='block';t.textContent=DATA[a].n;t.style.left=(m.endPosition.x+14)+'px';t.style.top=(m.endPosition.y+10)+'px';sc.canvas.style.cursor='pointer'}else{t.style.display='none';sc.canvas.style.cursor=''}},Cesium.ScreenSpaceEventType.MOUSE_MOVE);
+ h.setInputAction(m=>{const a=at(m.position);if(a)card(a)},Cesium.ScreenSpaceEventType.LEFT_CLICK);
+ 
+}
+// ---------- Flat-map fallback (no WebGL) ----------
+const flat=$('flat');
+function proj(lon,lat,W,H,v){const sp=v?Math.max(8,Math.min(360,v.span*3.2)):360;const k=W/sp;const cx=v?v.lon:0,cy=v?v.lat:10;const k2=Math.min(k,H/(sp/2));return[W/2+(lon-cx)*k2,H/2-(lat-cy)*k2]}
+function drawFlat(){const dpr=devicePixelRatio||1,W=flat.clientWidth,H=flat.clientHeight;if(!W)return;flat.width=W*dpr;flat.height=H*dpr;const x=flat.getContext('2d');x.scale(dpr,dpr);
+ x.fillStyle=dark()?'#1c2a36':'#a9c6dc';x.fillRect(0,0,W,H);x.lineJoin='round';
+ for(const f of GEO.features){const a=f.properties.a,d=DATA[a];if(!on[d.c])continue;x.fillStyle=col(d.c);x.strokeStyle=a===sel?'#111':'rgba(255,255,255,.9)';x.lineWidth=a===sel?2:.6;
+  const polys=f.geometry.type==='Polygon'?[f.geometry.coordinates]:f.geometry.coordinates;
+  for(const p of polys){x.beginPath();for(const r of p){r.forEach((c,i)=>{const[X,Y]=proj(c[0],c[1],W,H,flat.view);i?x.lineTo(X,Y):x.moveTo(X,Y)});x.closePath()}x.fill('evenodd');x.stroke()}
+  if(d.pt){const[X,Y]=proj(d.pt[0],d.pt[1],W,H,flat.view);x.beginPath();x.arc(X,Y,4.5,0,7);x.fillStyle=col(d.c);x.fill();x.strokeStyle=a===sel?'#111':'#fff';x.lineWidth=a===sel?2:1;x.stroke()}}}
+function hitFlat(ev){const r=flat.getBoundingClientRect(),W=r.width,H=r.height,px=ev.clientX-r.left,py=ev.clientY-r.top;let best=null;
+ for(const f of GEO.features){const a=f.properties.a,d=DATA[a];if(!on[d.c])continue;
+  if(d.pt){const[X,Y]=proj(d.pt[0],d.pt[1],W,H,flat.view);if(Math.hypot(X-px,Y-py)<8)return a}
+  const polys=f.geometry.type==='Polygon'?[f.geometry.coordinates]:f.geometry.coordinates;
+  for(const p of polys){let inside=false;for(const ring of p){const pts=ring.map(c=>proj(c[0],c[1],W,H,flat.view));for(let i=0,j=pts.length-1;i<pts.length;j=i++){const[xi,yi]=pts[i],[xj,yj]=pts[j];if((yi>py)!=(yj>py)&&px<(xj-xi)*(py-yi)/(yj-yi)+xi)inside=!inside}}if(inside)best=a}}
+ return best}
+flat.addEventListener('mousemove',e=>{const a=hitFlat(e),t=$('tip');if(a){t.style.display='block';t.textContent=DATA[a].n;t.style.left=(e.offsetX+14)+'px';t.style.top=(e.offsetY+10)+'px'}else t.style.display='none'});
+flat.addEventListener('click',e=>{const a=hitFlat(e);if(a)card(a)});
+addEventListener('resize',()=>{if(mode==='flat')drawFlat()});
+function startFlat(why){mode='flat';$('cesium').style.display='none';flat.style.display='block';const s=$('status');s.style.display='block';s.textContent=why;drawFlat()}
+(async()=>{
+ [DATA,GEO]=await Promise.all([fetch('data.json').then(r=>r.json()),fetch('countries.geojson').then(r=>r.json())]);
+ buildChips();
+ const q=new URLSearchParams(location.search);
+ try{ if(q.has('flat'))throw new Error('flat requested');
+  const t=document.createElement('canvas');if(!(t.getContext('webgl2')||t.getContext('webgl')))throw new Error('This browser has no WebGL');
+  await initCesium();
+ }catch(err){console.warn(err);startFlat('Showing a flat map because the 3D globe could not start ('+err.message+').')}
+})();
+</script>
+</body>
+</html>
