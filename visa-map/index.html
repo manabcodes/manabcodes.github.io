@@ -119,7 +119,7 @@ async function initCesium(){
  sc.skyBox&&(sc.skyBox.show=false);sc.skyAtmosphere&&(sc.skyAtmosphere.show=false);sc.sun&&(sc.sun.show=false);sc.moon&&(sc.moon.show=false);sc.globe.showGroundAtmosphere=false;sc.globe.enableLighting=false;sc.fog.enabled=false;sc.highDynamicRange=false;
  const ds=await Cesium.GeoJsonDataSource.load(GEO,{stroke:Cesium.Color.WHITE,fill:Cesium.Color.GRAY,strokeWidth:1});
  ds.entities.values.forEach(e=>{const a=e.properties.a.getValue();e.a3=a;(ents[a]=ents[a]||[]).push(e);e.polygon.outline=true;e.polygon.height=0});
- for(const a in DATA){const d=DATA[a];if(d.pt){const e=viewer.entities.add({position:Cesium.Cartesian3.fromDegrees(d.pt[0],d.pt[1]),point:{pixelSize:9,color:Cesium.Color.WHITE,outlineColor:Cesium.Color.WHITE,outlineWidth:1.5,disableDepthTestDistance:Number.POSITIVE_INFINITY}});e.a3=a;(ents[a]=ents[a]||[]).push(e)}}
+ for(const a in DATA){const d=DATA[a];if(d.pt){const e=viewer.entities.add({position:Cesium.Cartesian3.fromDegrees(d.pt[0],d.pt[1],80000),point:{pixelSize:9,color:Cesium.Color.WHITE,outlineColor:Cesium.Color.WHITE,outlineWidth:1.5}});e.a3=a;(ents[a]=ents[a]||[]).push(e)}}
  viewer.dataSources.add(ds);mode='cesium';paint();
  viewer.camera.setView({destination:Cesium.Cartesian3.fromDegrees(10,25,13e6)});
  const h=new Cesium.ScreenSpaceEventHandler(sc.canvas);
